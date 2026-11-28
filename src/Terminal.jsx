@@ -39,7 +39,7 @@ export default function Terminal({ toggleTheme, resume }) {
           result = Object.entries(skills).map(([group, items]) => group + " \u2014 " + items.join(", ")).join("\n");
           break;
         case "education":
-          result = education.map((item) => [item.institution, item.degree, ...item.results].join(" \xB7 ")).join("\n");
+          result = education.map((item) => [item.institution, item.degree, item.detail, ...(item.results ?? item.exams.map(exam => [exam.name, exam.mark, exam.date].join("  ")))].join(" \xB7 ")).join("\n");
           break;
         case "contact":
           result = personal.email + "\n" + personal.location;

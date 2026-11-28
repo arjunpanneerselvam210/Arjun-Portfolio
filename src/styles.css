@@ -58,7 +58,7 @@ h3 { font-size: 1.2rem }
 .menu-toggle, .moon { display: none }
 [data-theme="light"] .sun { display: none }
 [data-theme="light"] .moon { display: block }
-.hero { padding: clamp(132px, 16vh, 174px) 0 25px; min-height: min(900px, 100svh); position: relative; isolation: isolate; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 83% 33%, #143e7d40, transparent 53%), radial-gradient(ellipse at 17% 5%, #243d6930, transparent 45%) }
+.hero { padding: clamp(132px, 16vh, 174px) 0 10px; position: relative; isolation: isolate; background: radial-gradient(ellipse at 83% 33%, #143e7d40, transparent 53%), radial-gradient(ellipse at 17% 5%, #243d6930, transparent 45%) }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(#7897c610 1px, transparent 1px), linear-gradient(90deg, #7897c610 1px, transparent 1px); background-size: 46px 46px; mask-image: linear-gradient(black, transparent 94%) }
 .hero-grid { display: grid; grid-template-columns: 1.22fr 1fr; align-items: center; gap: clamp(30px, 5.5vw, 84px) }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 400 .78rem var(--body); letter-spacing: .13em; text-transform: uppercase; color: var(--accent) }
@@ -287,7 +287,11 @@ h1 span { display: block; color: #a5c9f9; background: linear-gradient(107deg, #e
 }
 [data-theme="dark"] .skills-list img[src$="github-original.svg"] { filter: none }
 
-.hero-foot { margin-top: clamp(28px, 4vw, 58px); border-top: 1px solid var(--line); padding-top: 16px }
+.hero-foot { position: relative; margin-top: 22px; padding-top: 12px }
+.hero-foot::before { content: ""; position: absolute; top: 0; left: 50%; width: min(28%, 180px); height: 1px; background: var(--line); transform: translateX(-50%) }
+#about { padding-top: clamp(20px, 3vw, 40px) }
+.school-card { padding: 24px }
+.school-card h3 + p { margin-top: 8px }
 .results { flex-wrap: wrap }
 [data-theme="dark"] .skills-grid .card { background: linear-gradient(120deg,#22344b,#172436 72%); border-color: #7caada42 }
 [data-theme="dark"] .skills-list li { background: #101f33; color: #d3e3f7; border-color: #88b5e332 }
@@ -303,3 +307,16 @@ h1 span { display: block; color: #a5c9f9; background: linear-gradient(107deg, #e
 .solved-total { margin: 2px 0 16px; color: var(--muted); font-size: .9rem }
 .solved-total strong { font: 700 1.8rem var(--heading); color: var(--accent); margin-right: 4px }
 .solved-total small { display: block; margin: 3px 0 0 }
+
+.exam-results { max-width: 26.5rem; padding-inline-end: .5rem; margin-top: 18px; font-variant-numeric: tabular-nums }
+.exam-row { display: grid; grid-template-columns: 4ch 1fr auto; align-items: baseline; gap: 16px; padding-block: 6px }
+.exam-row dt, .exam-row dd:first-of-type { font-weight: 600 }
+.exam-row dd:first-of-type { color: var(--accent) }
+.exam-row dd:last-child { color: var(--muted); font-size: .875rem; letter-spacing: .04em }
+.profile-stats { margin-bottom: 15px }
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-card .tile-icon, .timeline-icon { transition: transform .3s ease, box-shadow .3s ease }
+  .profile-card:is(:hover, :focus-within) .tile-icon { transform: translateY(-2px) rotate(-5deg); box-shadow: 0 4px 18px #548df032 }
+  .timeline-item:not(.school-entry):hover .timeline-icon { transform: scale(1.08); box-shadow: 0 0 0 4px #548df01c }
+}

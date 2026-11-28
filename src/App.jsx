@@ -78,7 +78,7 @@ function CodingJourney() {
         if (!response.ok) throw new Error("Profile unavailable");
         const data = await response.json();
         if (typeof data.public_repos !== "number" || typeof data.followers !== "number") throw new Error("Statistics unavailable");
-        if (!controller.signal.aborted) setState({ loaded: true, data, updated: /* @__PURE__ */ new Date() });
+        if (!controller.signal.aborted) setState({ loaded: true, data });
       } catch {
         if (!controller.signal.aborted) setState({ loaded: true });
       }
@@ -95,11 +95,10 @@ function CodingJourney() {
       {profile.name !== "GitHub" && (counts === null
         ? <div className="skeleton" aria-label="Loading solved count" />
         : counts[profile.command]
-          ? <div className="solved-total"><strong><Counter value={counts[profile.command].count} /></strong> problems solved<small>Checked {new Date(counts[profile.command].updated).toLocaleString()}</small></div>
+          ? <div className="solved-total"><strong><Counter value={counts[profile.command].count} /></strong> problems solved</div>
           : <small>Solved count currently unavailable</small>)}
       {profile.name === "GitHub" && (!state.loaded ? <div className="skeleton" aria-label="Loading GitHub statistics" /> : state.data && <>
         <div className="profile-stats"><span><strong><Counter value={state.data.public_repos} /></strong> Repositories</span><span><strong><Counter value={state.data.followers} /></strong> Followers</span></div>
-        <small>Fetched {state.updated?.toLocaleDateString()}</small>
       </>)}
       <External className="button" href={profile.url}>Visit Profile</External>
     </GlassCard>;
@@ -224,11 +223,19 @@ export default function App() {
       </section>
 
       <section className="section shell" id="education"><SectionHead eyebrow="Education" title="Academic Journey" />
-        <div className="timeline">{education.map((item) => <Reveal className="timeline-item" key={item.institution}><span className="timeline-icon"><GraduationCap size={21} /></span><GlassCard>
+        <div className="timeline">{education.map((item) => {
+          const Entry = item.exams ? "div" : Reveal;
+          const Card = item.exams ? "article" : GlassCard;
+          return <Entry className={item.exams ? "timeline-item school-entry" : "timeline-item"} key={item.institution}>
+            <span className="timeline-icon"><GraduationCap size={21} /></span>
+            <Card className={item.exams ? "glass school-card" : ""}>
           <div className="education-top"><span className="badge">{item.status}</span>{item.duration && <span>{item.duration}</span>}</div>
           <h3>{item.institution}</h3><p>{item.degree}</p>{item.detail && <p className="location"><MapPin size={14} />{item.detail}</p>}
-          <div className="results">{item.results.map((result) => <strong key={result}>{result}</strong>)}</div>
-        </GlassCard></Reveal>)}</div>
+          {item.exams ? <dl className="exam-results">{item.exams.map(({ name, mark, date }) =>
+            <div className="exam-row" key={name}><dt>{name}</dt><dd>- {mark}</dd><dd>{date}</dd></div>
+          )}</dl> : <div className="results">{item.results.map(result => <strong key={result}>{result}</strong>)}</div>}
+        </Card></Entry>;
+        })}</div>
       </section>
 
 
