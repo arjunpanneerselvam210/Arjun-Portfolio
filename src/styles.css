@@ -286,3 +286,20 @@ h1 span { display: block; color: #a5c9f9; background: linear-gradient(107deg, #e
   filter: none;
 }
 [data-theme="dark"] .skills-list img[src$="github-original.svg"] { filter: none }
+
+.hero-foot { margin-top: clamp(28px, 4vw, 58px); border-top: 1px solid var(--line); padding-top: 16px }
+.results { flex-wrap: wrap }
+[data-theme="dark"] .skills-grid .card { background: linear-gradient(120deg,#22344b,#172436 72%); border-color: #7caada42 }
+[data-theme="dark"] .skills-list li { background: #101f33; color: #d3e3f7; border-color: #88b5e332 }
+[data-theme="dark"] .skills-list img { background: #c6d7e8 }
+@media(min-width:1051px) { .contact-grid { grid-template-columns: 1.45fr 1fr 1fr } }
+@media (prefers-reduced-motion: no-preference) {
+  .skills-list li { transition: transform .22s ease-out, border-color .22s, background .22s }
+  .skills-list li:hover { transform: translateY(-3px); border-color: var(--accent) }
+  .hero-art .portrait { transition: transform .5s ease-out; transform: scale(1.025) translate(calc(var(--art-x, 0px) * .35), calc(var(--art-y, 0px) * .35)) }
+  .nav-links a { transition: color .2s, background .2s, box-shadow .2s }
+  .hero-actions { animation: nav-in .6s .15s both }
+}
+.solved-total { margin: 2px 0 16px; color: var(--muted); font-size: .9rem }
+.solved-total strong { font: 700 1.8rem var(--heading); color: var(--accent); margin-right: 4px }
+.solved-total small { display: block; margin: 3px 0 0 }

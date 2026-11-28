@@ -1,7 +1,7 @@
 "use strict";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "motion/react";
-import { ArrowDown, ArrowUp, Braces, Check, Code2, Copy, Download, Github, GraduationCap, Layers, Linkedin, Mail, MapPin, Menu, Monitor, Moon, Server, Sparkles, Sun, TerminalSquare, Wrench, X } from "lucide-react";
+import { Database, Workflow, Boxes, Cpu, Puzzle, Cable, ArrowDown, ArrowUp, Braces, Check, Code2, Copy, Download, Github, GraduationCap, Layers, Linkedin, Mail, MapPin, Menu, Monitor, Moon, Server, Sparkles, Sun, TerminalSquare, Wrench, X } from "lucide-react";
 import { education, logos, nav, personal, profiles, skills, slug } from "./data";
 import { Counter, GlassCard, GlassModal, Reveal, SectionHead } from "./ui";
 const profileIcons = { gfg: Braces, codechef: Code2 };
@@ -15,6 +15,19 @@ const aboutCards = [
   { title: "Continuous Learning", icon: Sparkles, detail: "Growing through experimentation and consistent practice." }
 ];
 const categoryIcons = [Code2, Monitor, Server, Braces, Wrench, TerminalSquare];
+const conceptIcons = {
+  SQL: Database,
+  "Data Structures and Algorithms": Workflow,
+  "Object-Oriented Programming": Boxes,
+  "Operating Systems": Cpu,
+  "Problem Solving": Puzzle,
+  "REST APIs": Cable
+};
+function SkillIcon({skill}) {
+  const Icon = conceptIcons[skill];
+  if (Icon) return <Icon size={17} className="accent" aria-hidden="true" />;
+  return <img src={"/images/skills/" + logos[skill] + ".svg"} width="18" height="18" loading="lazy" alt="" />;
+}
 const Mark = () => <img className="mark" src="/images/mark.svg" width="38" height="38" alt="" />;
 const External = ({ href, children, className, label }) => <a href={href} target="_blank" rel="noopener noreferrer" className={className} aria-label={label}>{children}</a>;
 function HeroArt({ light }) {
@@ -39,6 +52,23 @@ function HeroArt({ light }) {
   </div>;
 }
 function CodingJourney() {
+  const [counts, setCounts] = useState(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function refresh() {
+      try {
+        const response = await fetch("/api/solved", {signal: controller.signal});
+        if (!response.ok) throw Error("Counts unavailable");
+        const latest = await response.json();
+        if (!controller.signal.aborted) setCounts(previous => ({...previous, ...latest}));
+      } catch {
+        if (!controller.signal.aborted) setCounts(previous => previous ?? {});
+      }
+    }
+    refresh();
+    const timer = setInterval(refresh, 15 * 60 * 1000);
+    return () => {controller.abort(); clearInterval(timer)};
+  }, []);
   const [state, setState] = useState({ loaded: false });
   useEffect(() => {
     const controller = new AbortController();
@@ -62,6 +92,11 @@ function CodingJourney() {
     return <GlassCard key={profile.name} className="profile-card">
       <span className="tile-icon" style={{ color: profile.color }}>{profile.name === "GitHub" ? <Github size={21} /> : Icon ? <Icon size={21} /> : <img src="/images/leetcode.svg" width="22" height="22" alt="" />}</span>
       <h3>{profile.name}</h3><p>{profile.detail}</p>
+      {profile.name !== "GitHub" && (counts === null
+        ? <div className="skeleton" aria-label="Loading solved count" />
+        : counts[profile.command]
+          ? <div className="solved-total"><strong><Counter value={counts[profile.command].count} /></strong> problems solved<small>Checked {new Date(counts[profile.command].updated).toLocaleString()}</small></div>
+          : <small>Solved count currently unavailable</small>)}
       {profile.name === "GitHub" && (!state.loaded ? <div className="skeleton" aria-label="Loading GitHub statistics" /> : state.data && <>
         <div className="profile-stats"><span><strong><Counter value={state.data.public_repos} /></strong> Repositories</span><span><strong><Counter value={state.data.followers} /></strong> Followers</span></div>
         <small>Fetched {state.updated?.toLocaleDateString()}</small>
@@ -160,14 +195,9 @@ export default function App() {
               <div className="hero-actions">
                 {personal.resume ? <><a className="button primary" href={personal.resume} download="Arjun_Selvam_Resume.pdf"><Download size={17} /> Download Résumé</a><button className="button" onClick={viewResume}>View Résumé</button></> : <a className="button primary" href="#contact"><Mail size={17} /> Contact Me</a>}
                 {personal.resume && <a className="button" href="#contact">Contact Me</a>}
-                <External className="icon-button" href={personal.github} label="GitHub"><Github size={19} /></External>
-                <External className="icon-button" href={personal.linkedin} label="LinkedIn"><Linkedin size={19} /></External>
               </div>
             </motion.div>
             <HeroArt light={light} />
-          </div>
-          <div className="stats glass">
-            {[{ value: 8.45, label: "CGPA", icon: GraduationCap }, { value: 4, label: "Coding Platforms", icon: Code2 }].map(({ value, label, icon: Icon }) => <div className="stat" key={label}><span className="tile-icon"><Icon size={19} /></span><div><strong><Counter value={value} /></strong><span>{label}</span></div></div>)}
           </div>
           <div className="hero-foot"><span><MapPin size={14} /> {personal.location}</span><span>Building reliable software. Solving complex problems.</span><a href="#about" aria-label="Scroll to About"><ArrowDown size={17} /></a></div>
         </div>
@@ -189,7 +219,7 @@ export default function App() {
       <section className="section shell" id="skills"><SectionHead eyebrow="Skills" title="Technical Arsenal" />
         <Reveal className="skills-grid">{Object.entries(skills).map(([name, list], index) => {
     const Icon = categoryIcons[index];
-    return <GlassCard key={name}><h3><Icon size={21} className="accent" />{name}</h3><ul className="skills-list">{list.map((skill) => <li key={skill} title={skill}>{logos[skill] && <img src={"/images/skills/" + logos[skill] + ".svg"} width="18" height="18" loading="lazy" alt="" />}{skill}</li>)}</ul></GlassCard>;
+    return <GlassCard key={name}><h3><Icon size={21} className="accent" />{name}</h3><ul className="skills-list">{list.map((skill) => <li key={skill} title={skill}><SkillIcon skill={skill} />{skill}</li>)}</ul></GlassCard>;
   })}</Reveal>
       </section>
 
@@ -210,7 +240,6 @@ export default function App() {
         <div className="contact-grid">
           <GlassCard><Mail size={21} className="accent" /><h3>Email</h3><a className="email" href={"mailto:" + personal.email}>{personal.email}</a><div className="contact-actions"><a className="button primary" href={"mailto:" + personal.email}>Send Email</a><button className="icon-button" onClick={copyEmail} aria-label="Copy email address">{copy === "Email copied" ? <Check size={17} /> : <Copy size={17} />}</button></div><span className="copy-status" role="status">{copy}</span></GlassCard>
           <GlassCard><Linkedin size={21} className="accent" /><h3>LinkedIn</h3><External href={personal.linkedin}>Connect on LinkedIn</External></GlassCard>
-          <GlassCard><Github size={21} className="accent" /><h3>GitHub</h3><External href={personal.github}>Explore GitHub</External></GlassCard>
           <GlassCard><MapPin size={21} className="accent" /><h3>Location</h3><p>{personal.location}</p></GlassCard>
         </div>
       </Reveal></section>
@@ -218,11 +247,9 @@ export default function App() {
 
     <footer className="shell footer">
       <div className="footer-top"><a href="#home" className="brand"><Mark /><span>Arjun Selvam<small>{personal.title}</small></span></a>
-        <div className="footer-links"><External href={personal.linkedin}>LinkedIn</External>{profiles.map((profile) => <External key={profile.name} href={profile.url}>{profile.name}</External>)}<a href={"mailto:" + personal.email}>Email</a></div>
         <a href="#home" className="icon-button" aria-label="Back to Top"><ArrowUp size={17} /></a>
       </div>
-      <div className="footer-bottom"><span>© {(/* @__PURE__ */ new Date()).getFullYear()} Arjun Selvam</span><span>Designed with precision. Built with passion.</span></div>
-      <button className="system-theme" onClick={() => setTheme("system")} aria-pressed={theme === "system"}>Use system theme</button>
+      <div className="footer-bottom"><span>Designed with precision. Built with passion.</span></div>
     </footer>
 
     {modal && <GlassModal title="Arjun Selvam · Résumé" close={() => setModal(null)}>

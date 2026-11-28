@@ -43,7 +43,7 @@ export const logos = {
 };
 export const education = [
   { institution: "Karpagam College of Engineering", degree: "B.E. Computer Science and Engineering", detail: "Coimbatore, Tamil Nadu, India", duration: "September 2024 \u2013 September 2028", status: "Currently Pursuing", results: ["8.45 CGPA"] },
-  { institution: "S D Eaden Matriculation Higher Secondary School", degree: "School Education", status: "Completed", results: ["91% HSC", "80% SSLC"] }
+  { institution: "S D Eaden Matriculation Higher Secondary School", degree: "School Education", status: "Completed", results: ["HSC · March 2024 · 91%", "SSLC · May 2022 · 80%"] }
 ];
 export const profiles = [
   { name: "LeetCode", command: "leetcode", url: "https://leetcode.com/u/arjunpanneerselvam/", detail: "Algorithms and data structures", color: "#ffa95d" },

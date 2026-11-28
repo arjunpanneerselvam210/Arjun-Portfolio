@@ -1,5 +1,6 @@
 "use strict";
 import { defineConfig, loadEnv } from "vite";
+import solved from "./api/solved.js";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 export default defineConfig(({ mode }) => {
@@ -7,6 +8,11 @@ export default defineConfig(({ mode }) => {
   const site = VITE_SITE_URL ? new URL("/", VITE_SITE_URL).href : void 0;
   return {
     plugins: [
+      {
+        name: "public-profile-counts",
+        configureServer(server) { server.middlewares.use("/api/solved", solved); },
+        configurePreviewServer(server) { server.middlewares.use("/api/solved", solved); }
+      },
       react(),
       tailwind(),
       {
