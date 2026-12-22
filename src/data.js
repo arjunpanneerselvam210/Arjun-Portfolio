@@ -9,7 +9,9 @@ export const personal = {
   github: "https://github.com/arjunpanneerselvam210",
   portrait: import.meta.env.VITE_PORTRAIT_URL || "/images/arjun-selvam.webp",
   lightPortrait: import.meta.env.VITE_LIGHT_PORTRAIT_URL || import.meta.env.VITE_PORTRAIT_URL || "/images/arjun-selvam-light.webp",
-  resume: import.meta.env.VITE_RESUME_URL
+  resume: import.meta.env.VITE_RESUME_URL || "https://drive.google.com/file/d/1IJiKgk2G2h4Ja2x-k-8kikx4d4mkjAjU/view",
+  resumePreview: import.meta.env.VITE_RESUME_URL || "https://drive.google.com/file/d/1IJiKgk2G2h4Ja2x-k-8kikx4d4mkjAjU/preview",
+  resumeDownload: import.meta.env.VITE_RESUME_URL || "https://drive.google.com/uc?export=download&id=1IJiKgk2G2h4Ja2x-k-8kikx4d4mkjAjU"
 };
 export const nav = ["Home", "About", "Skills", "Education", "Coding Profiles", "Contact"];
 export const slug = (label) => label.toLowerCase().replaceAll(" ", "-");

@@ -177,7 +177,7 @@ export default function App() {
       <div className={"nav-links" + (menu ? " open" : "")} id="navigation-links">{nav.map((label) => <a key={label} href={"#" + slug(label)} aria-current={active === slug(label) ? "location" : void 0} onClick={() => setMenu(false)}>{label}</a>)}</div>
       <div className="nav-actions">
         <button className="icon-button" onClick={toggleTheme} aria-label="Switch color theme" title="Switch color theme"><Sun className="sun" size={18} /><Moon className="moon" size={18} /></button>
-        {personal.resume && <a className="button nav-resume" href={personal.resume} download="Arjun_Selvam_Resume.pdf"><Download size={15} /> Résumé</a>}
+        {personal.resume && <a className="button nav-resume" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={15} /> Résumé</a>}
         <button id="menu-toggle" className="icon-button menu-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="navigation-links" onClick={() => setMenu(!menu)}>{menu ? <X size={22} /> : <Menu size={22} />}</button>
       </div>
     </nav></header>
@@ -192,7 +192,7 @@ export default function App() {
               <p className="hero-title">{personal.title}</p>
               <p className="hero-description">{personal.introduction}</p>
               <div className="hero-actions">
-                {personal.resume ? <><a className="button primary" href={personal.resume} download="Arjun_Selvam_Resume.pdf"><Download size={17} /> Download Résumé</a><button className="button" onClick={viewResume}>View Résumé</button></> : <a className="button primary" href="#contact"><Mail size={17} /> Contact Me</a>}
+                {personal.resume ? <><a className="button primary" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={17} /> Download Résumé</a><button className="button" onClick={viewResume}>View Résumé</button></> : <a className="button primary" href="#contact"><Mail size={17} /> Contact Me</a>}
                 {personal.resume && <a className="button" href="#contact">Contact Me</a>}
               </div>
             </motion.div>
@@ -260,7 +260,7 @@ export default function App() {
     </footer>
 
     {modal && <GlassModal title="Arjun Selvam · Résumé" close={() => setModal(null)}>
-      <><iframe title="Arjun Selvam résumé PDF" src={personal.resume} /><div className="modal-actions"><External href={personal.resume} className="button">Open PDF</External><a className="button primary" href={personal.resume} download="Arjun_Selvam_Resume.pdf"><Download size={16} /> Download PDF</a></div></>
+      <><iframe title="Arjun Selvam résumé PDF" src={personal.resumePreview} /><div className="modal-actions"><External href={personal.resume} className="button">Open PDF</External><a className="button primary" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={16} /> Download PDF</a></div></>
     </GlassModal>}
   </>;
 }
