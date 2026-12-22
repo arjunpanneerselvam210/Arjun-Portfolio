@@ -46,7 +46,7 @@ export default function Terminal({ toggleTheme, resume }) {
           break;
         case "resume":
           if (personal.resume) resume();
-          result = personal.resume ? "Opening r\xE9sum\xE9\u2026" : "The r\xE9sum\xE9 is currently unavailable.";
+          result = personal.resume ? "Opening resume\u2026" : "The resume is currently unavailable.";
           break;
         case "theme":
           toggleTheme();

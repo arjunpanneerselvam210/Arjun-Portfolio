@@ -2,7 +2,7 @@
 export const personal = {
   name: "Arjun Selvam",
   title: "Java FullStack Developer",
-  introduction: "I\u2019m a Computer Science and Engineering undergraduate passionate about software development, problem-solving and modern technologies. I enjoy building reliable software, exploring backend systems and continuously improving my technical expertise.",
+  introduction: "I\u2019m a Computer Science and Engineering undergraduate passionate about software development, problem-solving and modern technologies. I enjoy building reliable software, exploring full-stack development and continuously improving my technical expertise.",
   location: "Cuddalore, Tamil Nadu, India",
   email: "arjunpanneerselvam210@gmail.com",
   linkedin: "https://www.linkedin.com/in/arjunpanneerselvam/",
@@ -18,7 +18,7 @@ export const slug = (label) => label.toLowerCase().replaceAll(" ", "-");
 export const skills = {
   "Programming Languages": ["Java", "C", "C++", "JavaScript", "SQL"],
   "Frontend Development": ["React.js", "HTML", "CSS", "Bootstrap"],
-  "Backend Development": ["Spring Boot", "Spring Data JPA", "REST APIs"],
+  "Backend Development": ["Spring Boot", "Spring Security", "Spring Data JPA", "REST APIs"],
   "Computer Science Fundamentals": ["Data Structures and Algorithms", "Object-Oriented Programming", "Database Management Systems", "Computer Networks", "Operating Systems", "Problem Solving"],
   "Developer Tools": ["Git", "GitHub", "Visual Studio Code", "Docker", "Postman", "IntelliJ IDEA", "Eclipse"],
   "Operating Systems": ["Linux", "Windows"]
@@ -34,6 +34,7 @@ export const logos = {
   Bootstrap: "bootstrap-original",
   Docker: "docker-original",
   "Spring Boot": "spring-original",
+  "Spring Security": "spring-original",
   "Spring Data JPA": "spring-original",
   Git: "git-plain",
   GitHub: "github-original",

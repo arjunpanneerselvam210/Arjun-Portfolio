@@ -265,7 +265,7 @@ h1 span { display: block; color: #a5c9f9; background: linear-gradient(107deg, #e
 @media (max-width: 650px) { .hero-art { height: clamp(360px, 105vw, 460px) } }
 
 [data-theme="light"] .hero {
-  background: radial-gradient(ellipse at 85% 30%, #e9f1ff, transparent 55%), var(--bg);
+  background: radial-gradient(ellipse at 84% 32%, #dfebff, transparent 54%), radial-gradient(ellipse at 12% 5%, #eeebfd, transparent 48%), var(--bg);
 }
 [data-theme="light"] .hero-art {
   background: #f8fafd;
@@ -319,4 +319,61 @@ h1 span { display: block; color: #a5c9f9; background: linear-gradient(107deg, #e
   .profile-card .tile-icon, .timeline-icon { transition: transform .3s ease, box-shadow .3s ease }
   .profile-card:is(:hover, :focus-within) .tile-icon { transform: translateY(-2px) rotate(-5deg); box-shadow: 0 4px 18px #548df032 }
   .timeline-item:not(.school-entry):hover .timeline-icon { transform: scale(1.08); box-shadow: 0 0 0 4px #548df01c }
+}
+
+[data-theme="light"] .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 68% 48%, #b4dbff55, transparent 48%);
+}
+[data-theme="light"] h1 span {
+  background-image: linear-gradient(105deg, #244a87 10%, #305fb2 42%, #57439a 58%, #244a87 88%);
+  background-size: 200% 100%;
+}
+[data-theme="light"] .button.primary {
+  background: linear-gradient(110deg, #235ab2, #51479a, #235ab2);
+  background-size: 200% 100%;
+}
+[data-theme="light"] .button.primary:is(:hover, :focus-visible) { background-position: 100% 50% }
+[data-theme="light"] :is(.skills-grid, .profile-grid) .card:is(:hover, :focus-within) {
+  border-color: #91afe0;
+  box-shadow: inset 0 1px white, 0 12px 30px #416bb31c;
+}
+[data-theme="light"] .skills-list li:hover { color: #264d87; background: #e8f0fd }
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="light"] .hero::after { animation: daylight-glow 4s ease-out both }
+  [data-theme="light"] h1 span { animation: sapphire-lettering 3s ease-in-out both }
+  [data-theme="light"] .button.primary { transition: background-position .45s ease, transform .2s ease }
+  [data-theme="light"] :is(.skills-grid, .profile-grid) .card {
+    transition: transform .25s ease, border-color .25s ease, box-shadow .3s ease;
+  }
+  @keyframes daylight-glow { from { opacity: .25 } to { opacity: 1 } }
+  @keyframes sapphire-lettering { from { background-position: 100% 50% } to { background-position: 0% 50% } }
+}
+
+/* Improve skill icon contrast against dark cards. */
+[data-theme="dark"] .skills-list img { background: #f5f9ff; box-shadow: 0 0 0 1px #ffffff80 }
+[data-theme="dark"] .skills-list svg.accent { color: #b9dcff; filter: drop-shadow(0 0 3px #75b4ff55) }
+
+[data-theme="light"] .about-cards .card,
+[data-theme="light"] .skills-grid .card,
+[data-theme="light"] .profile-grid .card {
+  background: linear-gradient(140deg, #ffffff, #f0f6ff);
+  box-shadow: inset 0 1px #ffffff, 0 8px 26px #345d9c12;
+}
+[data-theme="light"] :is(.about-cards, .skills-grid, .profile-grid) .card:is(:hover, :focus-within) {
+  border-color: #82aeea;
+  box-shadow: inset 0 1px #ffffff, 0 14px 32px #456eb32b;
+}
+[data-theme="light"] :is(.about-cards, .skills-grid, .profile-grid) .card::before {
+  background: radial-gradient(240px at var(--pointer-x, 50%) var(--pointer-y, 50%), #a9ccff70, transparent);
+}
+[data-theme="light"] .tile-icon { background: #e8f1ff; border-color: #bad3fa }
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="light"] :is(.about-cards, .skills-grid, .profile-grid) .card {
+    transition: transform .25s ease, border-color .25s ease, box-shadow .3s ease;
+  }
 }

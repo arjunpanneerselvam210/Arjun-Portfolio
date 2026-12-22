@@ -10,7 +10,7 @@ const aboutCards = [
   { title: "Software Development", icon: Code2, detail: "Building reliable software with Java and object-oriented design." },
   { title: "Problem Solving", icon: Braces, detail: "Practicing data structures and algorithms through coding challenges." },
   { title: "Full-Stack Development", icon: Layers, detail: "Connecting web interfaces with Java APIs." },
-  { title: "Backend Engineering", icon: Server, detail: "Exploring API design and how software systems work." },
+  { title: "Computer Science Fundamentals", icon: Cpu, detail: "Exploring operating systems, computer networks and database concepts." },
   { title: "Linux Environments", icon: TerminalSquare, detail: "Working with Linux environments and command-line tools." },
   { title: "Continuous Learning", icon: Sparkles, detail: "Growing through experimentation and consistent practice." }
 ];
@@ -30,7 +30,6 @@ function SkillIcon({skill}) {
   if (Icon) return <Icon size={17} className="accent" aria-hidden="true" />;
   return <img src={"/images/skills/" + logos[skill] + ".svg"} width="18" height="18" loading="lazy" alt="" />;
 }
-const Mark = () => <img className="mark" src="/images/mark.svg" width="38" height="38" alt="" />;
 const External = ({ href, children, className, label }) => <a href={href} target="_blank" rel="noopener noreferrer" className={className} aria-label={label}>{children}</a>;
 function HeroArt({ light }) {
   return <div className="hero-art" onPointerMove={(event) => {
@@ -175,11 +174,11 @@ export default function App() {
       document.getElementById("menu-toggle")?.focus();
     }
   }}>
-      <a className="brand" href="#home" onClick={() => setMenu(false)}><Mark /><span>Arjun Selvam</span></a>
+      <a className="brand" href="#home" onClick={() => setMenu(false)}><span>Arjun Selvam</span></a>
       <div className={"nav-links" + (menu ? " open" : "")} id="navigation-links">{nav.map((label) => <a key={label} href={"#" + slug(label)} aria-current={active === slug(label) ? "location" : void 0} onClick={() => setMenu(false)}>{label}</a>)}</div>
       <div className="nav-actions">
         <button className="icon-button" onClick={toggleTheme} aria-label="Switch color theme" title="Switch color theme"><Sun className="sun" size={18} /><Moon className="moon" size={18} /></button>
-        {personal.resume && <a className="button nav-resume" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={15} /> Résumé</a>}
+        {personal.resume && <a className="button nav-resume" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={15} /> Resume</a>}
         <button id="menu-toggle" className="icon-button menu-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="navigation-links" onClick={() => setMenu(!menu)}>{menu ? <X size={22} /> : <Menu size={22} />}</button>
       </div>
     </nav></header>
@@ -194,7 +193,7 @@ export default function App() {
               <p className="hero-title">{personal.title}</p>
               <p className="hero-description">{personal.introduction}</p>
               <div className="hero-actions">
-                {personal.resume ? <><a className="button primary" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={17} /> Download Résumé</a><button className="button" onClick={viewResume}>View Résumé</button></> : <a className="button primary" href="#contact"><Mail size={17} /> Contact Me</a>}
+                {personal.resume ? <><a className="button primary" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={17} /> Download Resume</a><button className="button" onClick={viewResume}>View Resume</button></> : <a className="button primary" href="#contact"><Mail size={17} /> Contact Me</a>}
                 {personal.resume && <a className="button" href="#contact">Contact Me</a>}
               </div>
             </motion.div>
@@ -209,7 +208,7 @@ export default function App() {
           <GlassCard className="bio">
             <h3>Computer Science & Engineering</h3>
             <p>I’m Arjun Selvam, a Computer Science and Engineering undergraduate at Karpagam College of Engineering, Coimbatore.</p>
-            <p>I’m interested in software engineering, full-stack and backend development, data structures and algorithms, and modern computing technologies. I explore Java, object-oriented programming, web development, API development and Linux.</p>
+            <p>I’m interested in software engineering, full-stack development, data structures and algorithms, and modern computing technologies. I explore Java, object-oriented programming, web development, API development and Linux.</p>
             <p>My goal is to become a full-stack engineer who builds scalable, maintainable software. I enjoy understanding how systems work and improving my problem-solving skills through consistent practice.</p>
             <span className="location"><MapPin size={15} /> {personal.location}</span>
           </GlassCard>
@@ -255,14 +254,14 @@ export default function App() {
     </main>
 
     <footer className="shell footer">
-      <div className="footer-top"><a href="#home" className="brand"><Mark /><span>Arjun Selvam<small>{personal.title}</small></span></a>
+      <div className="footer-top"><a href="#home" className="brand"><span>Arjun Selvam<small>{personal.title}</small></span></a>
         <a href="#home" className="icon-button" aria-label="Back to Top"><ArrowUp size={17} /></a>
       </div>
       <div className="footer-bottom"><span>Designed with precision. Built with passion.</span></div>
     </footer>
 
-    {modal && <GlassModal title="Arjun Selvam · Résumé" close={() => setModal(null)}>
-      <><iframe title="Arjun Selvam résumé PDF" src={personal.resumePreview} /><div className="modal-actions"><External href={personal.resume} className="button">Open PDF</External><a className="button primary" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={16} /> Download PDF</a></div></>
+    {modal && <GlassModal title="Arjun Selvam · Resume" close={() => setModal(null)}>
+      <><iframe title="Arjun Selvam resume PDF" src={personal.resumePreview} /><div className="modal-actions"><External href={personal.resume} className="button">Open PDF</External><a className="button primary" href={personal.resumeDownload} target="_blank" rel="noopener noreferrer"><Download size={16} /> Download PDF</a></div></>
     </GlassModal>}
   </>;
 }
