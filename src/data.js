@@ -17,10 +17,10 @@ export const nav = ["Home", "About", "Skills", "Education", "Coding Profiles", "
 export const slug = (label) => label.toLowerCase().replaceAll(" ", "-");
 export const skills = {
   "Programming Languages": ["Java", "C", "C++", "JavaScript", "SQL"],
-  "Frontend Development": ["React.js", "HTML", "CSS", "Vite"],
+  "Frontend Development": ["React.js", "HTML", "CSS", "Bootstrap"],
   "Backend Development": ["Spring Boot", "Spring Data JPA", "REST APIs"],
-  "Computer Science Fundamentals": ["Data Structures and Algorithms", "Object-Oriented Programming", "Operating Systems", "Problem Solving"],
-  "Developer Tools": ["Git", "GitHub", "Visual Studio Code", "Postman", "IntelliJ IDEA", "Eclipse"],
+  "Computer Science Fundamentals": ["Data Structures and Algorithms", "Object-Oriented Programming", "Database Management Systems", "Computer Networks", "Operating Systems", "Problem Solving"],
+  "Developer Tools": ["Git", "GitHub", "Visual Studio Code", "Docker", "Postman", "IntelliJ IDEA", "Eclipse"],
   "Operating Systems": ["Linux", "Windows"]
 };
 export const logos = {
@@ -31,7 +31,8 @@ export const logos = {
   "React.js": "react-original",
   HTML: "html5-original",
   CSS: "css3-original",
-  Vite: "vitejs-original",
+  Bootstrap: "bootstrap-original",
+  Docker: "docker-original",
   "Spring Boot": "spring-original",
   "Spring Data JPA": "spring-original",
   Git: "git-plain",

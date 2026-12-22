@@ -1,7 +1,7 @@
 "use strict";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "motion/react";
-import { Database, Workflow, Boxes, Cpu, Puzzle, Cable, ArrowDown, ArrowUp, Braces, Check, Code2, Copy, Download, Github, GraduationCap, Layers, Linkedin, Mail, MapPin, Menu, Monitor, Moon, Server, Sparkles, Sun, TerminalSquare, Wrench, X } from "lucide-react";
+import { Database, Workflow, Boxes, Cpu, Puzzle, Cable, Network, ArrowDown, ArrowUp, Braces, Check, Code2, Copy, Download, Github, GraduationCap, Layers, Linkedin, Mail, MapPin, Menu, Monitor, Moon, Server, Sparkles, Sun, TerminalSquare, Wrench, X } from "lucide-react";
 import { education, logos, nav, personal, profiles, skills, slug } from "./data";
 import { Counter, GlassCard, GlassModal, Reveal, SectionHead } from "./ui";
 const profileIcons = { gfg: Braces, codechef: Code2 };
@@ -19,6 +19,8 @@ const conceptIcons = {
   SQL: Database,
   "Data Structures and Algorithms": Workflow,
   "Object-Oriented Programming": Boxes,
+  "Database Management Systems": Database,
+  "Computer Networks": Network,
   "Operating Systems": Cpu,
   "Problem Solving": Puzzle,
   "REST APIs": Cable
@@ -40,12 +42,12 @@ function HeroArt({ light }) {
     event.currentTarget.style.removeProperty("--art-x");
     event.currentTarget.style.removeProperty("--art-y");
   }}>
-    <div className="frame-top"><span><i /> IDENTITY</span><span>AS / PORTFOLIO</span></div>
+    <div className="frame-top"><span><i /> IDENTITY</span><span>PORTFOLIO</span></div>
     <div className="art-field">
       {personal.portrait ? <img className="portrait" src={light ? personal.lightPortrait : personal.portrait} alt="Arjun Selvam in formal attire" fetchPriority="high" /> : <div className="art-canvas" aria-hidden="true">
           <div className="orbit orbit-outer" /><div className="orbit orbit-inner" /><div className="orbit-dashed" />
           <span className="orbit-point" /><div className="axis axis-x" /><div className="axis axis-y" />
-          <div className="art-emblem"><span>AS</span></div>
+          <div className="art-emblem"><Code2 size={72} aria-hidden="true" /></div>
         </div>}
     </div>
     <div className="frame-bottom"><span>ARJUN SELVAM</span><span>COMPUTER SCIENCE & ENGINEERING</span></div>
